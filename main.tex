@@ -1,0 +1,609 @@
+\documentclass[11pt,letterpaper]{article}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\usepackage[margin=1.04in,top=0.98in,bottom=1.0in,headheight=15pt,headsep=19pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,graphicx,booktabs,microtype,fancyhdr,xcolor}
+\definecolor{ink}{HTML}{183146}
+\definecolor{sea}{HTML}{00655F}
+\usepackage[colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,
+pdftitle={A boundary test for entropy descent in discrete replicator dynamics}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{ink}\small\sffamily Replicator dynamics}
+\fancyhead[R]{\color{ink}\small\sffamily Entropy descent on the simplex}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheoremstyle{sea}{8pt}{7pt}{\itshape}{}{\color{sea}\sffamily\bfseries}{.}{.5em}{}
+\theoremstyle{sea}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newcommand{\sect}[1]{\section[#1]{\color{ink}\sffamily #1}}
+\newcommand{\lead}[1]{\par\smallskip\noindent{\color{sea}\bfseries #1.}\enspace}
+\newcommand{\R}{\mathbb R}
+\newcommand{\D}{\Delta}
+\newcommand{\Di}{\Delta^\circ}
+\newcommand{\KL}{\mathcal D}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\T}{^{\mathsf T}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\code}[1]{{\small\texttt{#1}}}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2.5pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\bfseries\color{sea}\small EVOLUTIONARY GAME THEORY}\par
+\vspace{9pt}
+\noindent{\fontsize{23}{27}\selectfont\sffamily\bfseries\color{ink}
+A boundary test for entropy descent\\[2pt]in discrete replicator dynamics\par}
+\vspace{7pt}
+\noindent{\large\color{ink}Diagonal rescaling, evolutionary stability and cyclic games}\par
+\vspace{8pt}
+\noindent\textcolor{sea}{\rule{\linewidth}{1pt}}
+\begin{abstract}
+\noindent
+For a positive fitness matrix with a unique interior equalizer, strict
+relative-entropy descent throughout the open simplex is equivalent to a
+weak arithmetic--geometric mean inequality on its boundary. The two
+means use different weights. A fourth-derivative identity for weighted
+geometric means proves the equivalence even when the boundary test
+has ties. For three strategies the test requires only three univariate
+checks. We parametrize the diagonal rescalings that give strict
+continuous entropy decay in six-parameter cyclic games, and determine
+which of them admit any finite baseline for discrete descent. In a
+circulant family we find an explicit, nonzero asymptotic correction to
+the baseline predicted by the vertices. A second family crosses from
+an edge constraint to an exact vertex threshold.
+\end{abstract}
+\sect{Which populations determine the step size?}
+A replicator update multiplies each frequency by its fitness and
+renormalizes. The population at an equilibrium is unchanged. To decide
+whether the update moves every other interior population closer to it
+in relative entropy, one might search the entire simplex. Our answer
+reduces the search to populations \emph{missing at least one type}.
+Entropy itself is infinite there. The quantity to test is its finite
+one-step difference, extended by continuity.
+
+For instance, take cyclic wins worth $2$, losses worth $-1$ and a common
+baseline $\lambda>1$. Every vertex passes the test at $\lambda=2$.
+At a one-third/two-thirds mixture the cubed mean difference is
+$-224/729$. The actual threshold lies between $2.367554$ and $2.367555$.
+This is a threshold for monotonicity of a specified function. A trajectory
+can converge without satisfying a one-step descent condition.
+
+\lead{Scope and antecedents}
+The invasion criterion, the continuous entropy argument and the
+three-strategy phase portrait are classical \cite{HS,Z}. Weissing
+\cite{W} treats both continuous and discrete stability of cyclic games.
+Earlier work on balanced transfers \cite{P} also studies three-strategy
+invariants. Here the payoff rule is fixed. The main questions concern
+the full set of diagonal coordinates, the sufficiency of boundary
+comparisons, and the resulting sharp finite-step thresholds.
+\newpage
+\sect{Invasion and the tangent space}
+Let $\D=\{x\in\R^n:x\ge0,\ \one\T x=1\}$, let $\Di$ denote its relative
+interior, and write $T=\{z:\one\T z=0\}$. Assume $n\ge2$. A symmetric
+two-player game has row payoff $U(x,y)=x\T Ay$ and column payoff
+$U(y,x)$. The matrix $A$ need not be symmetric. A symmetric Nash
+equilibrium $p$ satisfies $U(x,p)\le U(p,p)$ for all $x\in\D$.
+
+An evolutionarily stable strategy (ESS) resists every fixed mutant
+$x\ne p$. For all sufficiently small positive invasion shares $r$,
+\[
+ U(p,(1-r)p+rx)>U(x,(1-r)p+rx).
+\]
+The admissible upper bound for $r$ may depend on the mutant.
+Writing $a=U(p,p)-U(x,p)$ and $b=U(p,x)-U(x,x)$, the advantage is
+$(1-r)a+rb$. Its sign near zero gives precisely
+\begin{equation}\label{eq:ess}
+ a\ge0,\qquad a=0\ \Longrightarrow\ b>0\qquad(x\ne p).
+\end{equation}
+This formulation keeps the first-order best-response test separate
+from the second comparison among tied mutants.
+
+\begin{prop}[Interior ESS]\label{p:ess}
+For $p\in\Di$, evolutionary stability is equivalent to
+\[
+ Ap=v\one\quad\text{for some }v,\qquad z\T Az<0\quad(0\ne z\in T).
+\]
+An interior ESS is the only symmetric Nash equilibrium on the closed
+simplex.
+\end{prop}
+\begin{proof}
+For any $z\in T$, both $p+rz$ and $p-rz$ are feasible for small $r$.
+At a Nash equilibrium this gives $z\T Ap=0$. The differences of the
+coordinate vectors now give the equalizer equation. Conversely an
+equalizer makes every mutant tie. For $x=p+z$ we have
+\begin{equation}\label{eq:quadratic}
+ U(x,x)-U(p,x)=z\T Ax=z\T Az.
+\end{equation}
+Testing a short positive multiple of each nonzero tangent vector and
+using homogeneity proves necessity. The same identity proves sufficiency.
+Any other symmetric Nash equilibrium $x$ would satisfy
+$U(x,x)\ge U(p,x)$, contradicting strict negativity.
+\end{proof}
+
+\lead{A usable matrix test}
+Let $E$ have columns $e_i-e_n$ for $i<n$. The second condition is
+positive definiteness of $-E\T(A+A\T)E/2$. Sylvester's criterion gives
+a finite test with strict inequalities. A zero minor at the first
+loss of definiteness matters. A nonzero null direction through an
+interior equalizer produces tied invasions at every sufficiently small
+share. For boundary residents the two-sided perturbation argument
+fails, and \eqref{eq:ess} remains the relevant test.
+\newpage
+\sect{Two functions along a replicator path}
+Write $f=Ax$, $\bar f=x\T f$, and
+$R_i(x)=x_i(f_i-\bar f)$. The flow is $\dot x=R(x)$. The sum
+of the components vanishes on $\D$, and each face is invariant.
+Smoothness, compactness and the scalar equation for $\log x_i$ give
+a unique complete interior trajectory from each interior state.
+For $p,x\in\Di$ put
+\[
+ \KL(p\mid x)=\sum_i p_i\log(p_i/x_i).
+\]
+This function is nonnegative by $\log u\le u-1$, vanishes only at $p$,
+and tends to infinity at the boundary for fixed $p$. Along the flow,
+\begin{equation}\label{eq:kl}
+ \dot{\KL}(p\mid x)=\bar f-p\T f=(x-p)\T A(x-p)
+ \qquad\text{if }Ap=v\one.
+\end{equation}
+Thus a strict instantaneous decrease for every $x\ne p$ is equivalent
+to the interior ESS condition at an equalizer. Asymptotic convergence
+alone gives no such converse.
+
+\begin{prop}[Doubly symmetric games]\label{p:potential}
+Suppose $A=A\T$. Define $\Phi(x)=x\T Ax/2$ and
+$V(x)=\sum_i x_i(f_i-\bar f)^2$. Then
+\[
+ \dot\Phi=V,\qquad
+ \Phi(x+hR)-\Phi(x)=hV+\tfrac12 h^2 R\T AR .
+\]
+For a nonstationary state and $h>0$ with feasible endpoint, strict
+increase holds for every such $h$ if $R\T AR\ge0$. Otherwise it holds
+exactly for $h<2V/(-R\T AR)$.
+\end{prop}
+\begin{proof}
+Symmetry gives $\nabla\Phi=f$. Since $\sum_iR_i=0$, the product
+$f\T R$ equals $(f-\bar f\one)\T R=V$. Expand the quadratic at the
+endpoint and use $V>0$ away from stationary states.
+\end{proof}
+
+\lead{The discrete rule}
+For a baseline $\lambda$ with $\lambda+f_i>0$ throughout $\D$, use
+\begin{equation}\label{eq:disc}
+ x_i^+=x_i\frac{\lambda+f_i}{\lambda+\bar f},
+ \qquad x^+=x+hR,\qquad h=(\lambda+\bar f)^{-1}.
+\end{equation}
+The proposition applies at this state-dependent step. If $A$ is
+symmetric, this rule in fact always increases $\Phi$ strictly off
+stationarity. Indeed $C=A+\lambda\one\one\T$ is entrywise positive.
+Use weights $w_{ij}=x_i C_{ij}x_j/(x\T Cx)$ on the support. Both
+marginals are $x^+$. Jensen's inequality gives
+\[
+ \log\frac{(x^+)\T Cx^+}{x\T Cx}
+ \ \ge\ \sum_{ij}w_{ij}\log\frac{x_i^+x_j^+}{x_ix_j}
+ =2\KL(x^+\mid x),
+\]
+where zero coordinates are omitted. The added constant cancels in
+the payoff difference. Entropy relative to a fixed equalizer requires
+a different test.
+\newpage
+\sect{A diagonal change for cyclic competition}
+Consider the six positive parameters in
+\begin{equation}\label{eq:game}
+ A=\begin{pmatrix}0&-b&c\\a&0&-d\\-e&f&0\end{pmatrix},
+ \qquad D=\det A=afc-bde .
+\end{equation}
+This convention follows the cycle $1\to2\to3\to1$. The zero diagonal
+fixes the payoff normalization for the determinant throughout. Adding
+a constant to each entry of one column preserves the flow but can
+alter the determinant and the discrete update.
+Put
+\[
+ M=(df+cf+bd,\ de+ce+ac,\ af+be+ab)\T,\quad S=\one\T M.
+\]
+Then $p=M/S$ is interior and $Ap=(D/S)\one$. Indeed $AM=D\one$.
+The two row differences of $A$ have cross product $M$ when taken as
+row one minus row two and row one minus row three. This also proves
+uniqueness of the equalizer when $D=0$. At any nonvertex edge state
+the winning resident strictly outperforms the losing resident, while
+each vertex admits a profitable invader. Hence $p$ is the sole Nash
+equilibrium.
+
+For $t_i>0$ let $B=A\diag(t)$ and set
+\begin{equation}\label{eq:proj}
+ W=\sum_i x_i/t_i,\qquad y_i=\frac{x_i/t_i}{W},\qquad
+ T_y=t\T y=\frac1W,\qquad x_i=\frac{t_i y_i}{T_y}.
+\end{equation}
+This homeomorphism preserves each face. Let $q$ be the image of $p$.
+Then $Ax=WBy$, and subtracting the logarithmic growth of $W$ gives
+\begin{equation}\label{eq:scaled}
+ \dot y_i=W y_i((By)_i-y\T By),\qquad
+ \dot{\KL}(q\mid y)=W(y-q)\T B(y-q).
+\end{equation}
+The factor $W$ is bounded between the smallest and largest reciprocals
+of the weights. For the discrete rule the transformed fitness vector
+can be taken to be
+\begin{equation}\label{eq:F}
+ F(y)=Cy,\qquad C=B+\lambda\one t\T,\qquad
+ y_i^+=y_iF_i(y)/(y\T F(y)).
+\end{equation}
+Indeed projection and multiplication commute after normalization.
+The baseline becomes $\lambda T_y$ in these coordinates.
+
+\lead{Which matrices give strict decay?}
+Write $r=at_1-bt_2$, $s=ft_2-dt_3$, $u=ct_3-et_1$.
+For $z=(X,Y,-X-Y)$ the negative quadratic form equals
+\[
+ -z\T Bz=Q_{r,s,u}(X,Y)=uX^2+sY^2+(s+u-r)XY.
+\]
+Consequently the original ESS test uses $t=\one$. Other choices give
+entropy functions for the same physical trajectory.
+\newpage
+\sect{All strictly dissipative diagonal coordinates}
+Let $Ht=(r,s,u)\T$ be the map just defined. Define the open cone
+\[
+ \mathcal C=\{(r,s,u):u>0,\quad 4us>(s+u-r)^2\},\qquad
+ J=\begin{pmatrix}fc&bc&bd\\de&ac&ad\\ef&be&af\end{pmatrix}.
+\]
+The cone consists of squared side lengths of nondegenerate triangles.
+All three components are positive, as follows also by testing the
+quadratic form on $(1,0),(0,1),(1,-1)$.
+
+\begin{thm}[Complete parametrization]\label{t:cone}
+If $D>0$, the vectors giving $\dot{\KL}(q\mid y)<0$ at all interior
+$y\ne q$ are precisely $J\mathcal C$. If $D<0$ the same set gives
+strict increase. The opposite sign is impossible in each case.
+For $D=0$ neither strict sign is possible and precisely one positive
+ray gives an identically zero derivative. For every $D$ the choice
+$t=J\one$ gives
+\begin{equation}\label{eq:iso}
+ \dot{\KL}(q\mid y)=-\tfrac{D}{2}W\norm{y-q}_2^2 .
+\end{equation}
+\end{thm}
+\begin{proof}
+Completing the square yields
+\[
+ 4uQ=(2uX+(s+u-r)Y)^2+\big[4us-(s+u-r)^2\big]Y^2.
+\]
+This proves positive definiteness exactly on $\mathcal C$. Every
+tangent direction occurs near $q$. Direct multiplication gives
+$HJ=JH=DI$. Since every entry of $J$ is positive, $Ht\in\mathcal C$
+forces $Dt>0$ componentwise. Likewise $-Ht\in\mathcal C$ forces
+$Dt<0$. For $D\ne0$, inversion and homogeneity prove both set
+equalities. For $D=0$, a vanishing form requires $Ht=0$.
+The equations $at_1=bt_2$ and $ft_2=dt_3$ fix the ratios and
+$ct_3=et_1$ follows from the determinant condition. Finally
+$H J\one=D\one$. Use $\sum_{i<j}z_i z_j=-\norm z_2^2/2$ on $T$.
+\end{proof}
+
+\lead{A normalized optimum}
+For $D\ne0$ normalize the desired vector $w\in\mathcal C$ by
+$\sum_i w_i=3$ and take $t=Jw$. The least value of
+$Q_w/\norm z_2^2$ over tangent directions is at most
+$\min_i w_i/2\le1/2$, by coordinate differences. Equality holds only
+for $w=\one$, and \eqref{eq:iso} attains it. This optimizes the quadratic
+coefficient after division by $W|D|$. The clock and the coordinates
+both change with $w$, so this claim does not rank physical hitting times.
+\newpage
+\sect{The determinant and the phase portrait}
+\begin{prop}[Continuous trichotomy {\cite{Z,HS}}]\label{p:tri}
+For \eqref{eq:game}, every interior trajectory other than the
+equalizer converges to $p$ for $D>0$, is periodic for $D=0$, and
+has the entire boundary cycle as its forward limit set for $D<0$.
+\end{prop}
+\begin{proof}
+Use $t=J\one$. For $D>0$, entropy sublevels are compact in the
+interior. A positive limiting entropy would bound $\norm{y-q}$
+away from zero and force a uniformly negative derivative. Thus the
+limit is zero, and compactness gives $y\to q$. For $D<0$ the initial
+positive entropy bounds $\norm{y-q}$ away from zero for all future
+time. Entropy grows at least linearly, so the orbit approaches the
+boundary.
+
+To identify the limit set, take a boundary accumulation point.
+An interior orbit cannot converge to a vertex, since near that
+vertex the invader's logarithmic growth is uniformly positive.
+A compact connected limit set contained in the three vertices would
+be a singleton. Connectedness follows by intersecting the nested
+closures of trajectory tails. Thus the limit set contains an open-edge
+point and, by invariance, its full edge and both endpoints.
+At a visited vertex take a small closed neighborhood cut out by
+$x_i\ge 1-\eta$ where the invader grows and the loser decays
+exponentially. From points approaching the vertex the trajectory
+must exit, and the losing coordinate at exit tends to zero. The exit
+points therefore accumulate on the outgoing open edge. Iterating
+gives the whole cycle.
+
+For $D=0$, $B$ is skew with positive entries
+$\alpha=B_{21},\gamma=B_{13},\phi=B_{32}$ and
+$q=(\phi,\gamma,\alpha)/k$, $k=\alpha+\gamma+\phi$.
+In time $d\tau=W\,dt$ and coordinates
+$(U,V)=(\log(y_1/y_3),\log(y_2/y_3))$ the equations are
+\[
+ (U',V')=k(-H_V,H_U),\quad
+ H=\log(1+e^U+e^V)-q_1U-q_2V.
+\]
+This is entropy up to a constant. The Hessian is the covariance
+of $(1,0),(0,1),(0,0)$ with positive probabilities $y$, hence positive
+definite. Properness follows from boundary blowup. Each nonminimal
+level is a smooth oval, with exactly one point per ray from the minimum.
+The nonvanishing tangent field traverses it in finite time.
+\end{proof}
+\begin{center}
+\includegraphics[width=.94\linewidth]{portraits.pdf}\\[-2pt]
+\makebox[.94\linewidth]{\makebox[.31\linewidth]{\small $D>0$}\hfil
+\makebox[.31\linewidth]{\small $D=0$}\hfil\makebox[.31\linewidth]{\small $D<0$}}
+\end{center}
+{\small\noindent\textbf{Figure 1.} Circulant wins $1.6,1,0.6$ respectively,
+unit losses, then columns multiplied by $(1,2,3)$. The dark point is
+$p=(6,3,2)/11$. Colored dots mark starts. Curves are numerical.}
+\newpage
+\sect{A boundary theorem in every dimension}
+Let $C$ be an entrywise positive $n\times n$ matrix. Assume there is
+a unique interior $q$ with $Cq=L\one$. Set
+\[
+ F=Cy,\qquad N(y)=y\T Cy,\qquad
+ G(y)=\prod_i F_i^{q_i},\qquad y_i^+=y_i F_i/N(y).
+\]
+For $y\in\Di$, direct cancellation gives
+\begin{equation}\label{eq:step}
+ \KL(q\mid y^+)-\KL(q\mid y)=\log N(y)-\log G(y).
+\end{equation}
+The two means have weights $y$ and $q$, respectively. Jensen's
+inequality alone cannot compare them. Both sides on the right extend
+continuously to $\D$.
+
+\begin{thm}[Boundary equivalence]\label{t:boundary}
+The following are equivalent.
+\begin{enumerate}
+\item For every $y\in\Di\setminus\{q\}$, $\KL(q\mid y^+)<\KL(q\mid y)$.
+\item For every $y\in\partial\D$, $N(y)\le G(y)$.
+\end{enumerate}
+Either condition implies convergence to $q$ from the entire interior.
+\end{thm}
+
+The key is a sign of the fourth derivative. All derivatives in the
+next lemma refer to an affine parameter on a line.
+
+\begin{lem}[Curvature of the geometric mean]\label{l:fourth}
+Let $F_i(r)=L+r u_i>0$ on a closed interval containing $0$, with
+$L>0$ and $u$ nonconstant. For $q\in\Di$ let
+$G(r)=\prod_i F_i(r)^{q_i}$. Then $G^{(4)}(r)<0$ on the interval.
+\end{lem}
+\begin{proof}
+Use expectation under $q$, put $Z_i=u_i/F_i(r)$, $M_j=\mathbb E Z^j$,
+$m=M_1$, $d=Z-m$ and $\sigma^2=\mathbb E d^2$.
+From $G'=Gm$ and $M_j'=-jM_{j+1}$ we obtain
+\[
+ G^{(4)}/G=m^4-6m^2M_2+3M_2^2+8mM_3-6M_4.
+\]
+Expanding the following squares gives the negative of this expression:
+\begin{equation}\label{eq:sos}
+ \mathbb E\left[3\big(2md+\tfrac43(d^2-\sigma^2)\big)^2+
+ \tfrac23 d^4+\tfrac73 \sigma^4\right].
+\end{equation}
+The map $u_i\mapsto u_i/(L+ru_i)$ is injective on the permitted
+range. Thus $d$ is nonzero at some index of positive weight and the
+display is strictly positive.
+\end{proof}
+
+The common intercept makes nonconstant slopes sufficient. For
+a proportional family of affine functions the geometric mean could
+itself be affine.
+\newpage
+\sect{From chords to the sharp baseline}
+\begin{proof}[Proof of Theorem \ref{t:boundary}]
+Necessity follows by approaching each boundary point from $q$ in
+\eqref{eq:step}. For sufficiency, consider $y(r)=q+rz$ along a
+nontrivial chord with endpoints $a<0<b$. Then $u=Cz$ is nonconstant
+by uniqueness. Put $P(r)=G(y(r))-N(y(r))$. Since
+\[
+ N(y(r))=L+r q\T u+r^2 z\T Cz,\qquad G'(0)=q\T u,
+\]
+we have $P(0)=P'(0)=0$, $P(a),P(b)\ge0$ and $P^{(4)}<0$.
+
+If $P(x)\le0$ at $0<x<b$, the mean value theorem on $[a,0]$,
+$[0,x]$, $[x,b]$ gives successive values of $P'$ with signs
+$\le0,\le0,\ge0$. Insert $P'(0)=0$ between the first two.
+Three further applications to adjacent pairs give successive values
+of $P''$ with signs $\ge0,\le0,\ge0$, then $P'''$ with signs
+$\le0,\ge0$, then $P^{(4)}\ge0$ somewhere. This is impossible.
+Reverse the chord for $x<0$. Strict descent follows. On each compact
+entropy sublevel a positive limiting value would give a uniform
+strict decrease by continuity. Hence the iterates converge to $q$.
+\end{proof}
+
+\begin{thm}[Finite baselines]\label{t:base}
+In \eqref{eq:F} let $\lambda>\lambda_0=\max(b,d,e)$ and fix $t>0$.
+Some such baseline gives strict interior descent if and only if
+$Ht\in\mathcal C$. When this holds, the successful baselines form
+a closed upper interval relative to $(\lambda_0,\infty)$.
+\end{thm}
+\begin{proof}
+Let $z=y-q$ and write $g=By$. Then
+\[
+ G(y)-N(y)=-z\T Bz-
+ \left[\lambda T_y+q\T g-\prod_i(\lambda T_y+g_i)^{q_i}\right].
+\]
+The bracket is positive off $q$ by strict weighted AM--GM and
+uniqueness of the equalizer. Necessity follows by short perturbations.
+For fixed $y\ne q$, differentiation in the shift $l=\lambda T_y$
+gives bracket derivative $1-G\sum_i q_i/(l+g_i)<0$ by the strict
+geometric--harmonic mean inequality. The bracket tends uniformly
+to zero on the boundary: factor out $l$ and expand the smooth
+function $\prod_i(1+g_i/l)^{q_i}$ at the origin with bounded second
+derivatives. The error after multiplication is $O(1/l)$ and
+$T_y\ge\min t_i$. Positive definiteness gives a strictly positive
+minimum of $-z\T Bz$ there. Theorem \ref{t:boundary} gives existence
+and relative closedness by intersection of the weak boundary tests.
+\end{proof}
+\newpage
+\sect{Three edge tests and an exact example}
+For each directed edge $i\to j$, parameterize
+$y=x e_i+(1-x)e_j$, $0\le x\le1$. Set
+$F_k=C_{kj}+x(C_{ki}-C_{kj})$ and $N=x F_i+(1-x)F_j$.
+The minimum of $\log G-\log N$ occurs at an endpoint or at a root
+in $(0,1)$ of
+\begin{equation}\label{eq:quartic}
+ N\sum_k q_k F_k'\prod_{\ell\ne k}F_\ell-N'\prod_k F_k=0 .
+\end{equation}
+The degree is at most four. Clearing the positive denominator
+$N\prod_k F_k$ preserves the sign. If the polynomial is identically
+zero either endpoint suffices. For rational data $q$ is rational.
+Clearing its denominators turns each comparison into a polynomial
+sign test at a real algebraic number. This gives a finite decision
+procedure, including equality.
+
+\lead{The opposite regimes}
+For $t=J\one$ and $D\le0$, \eqref{eq:iso} implies
+$y\T By\ge q\T By$. Therefore $N\ge q\T F>G$ away from $q$ for
+every admissible finite baseline. The discrete entropy increases even
+at the continuous center. It tends to infinity, since otherwise all
+iterates would stay on a compact interior annulus where the increment
+has a positive minimum. This proves approach to the boundary.
+We make no claim here that the discrete limit set contains every
+point of every edge.
+
+\lead{A circulant model}
+Write $B_a$ for the cyclic matrix with all wins $a>1$ and all
+losses $1$. Use $A=B_a\diag(1/t_i)$ so that $q=\one/3$.
+On the edge above put $z=x(1-x)$, $\delta=a-1$ and
+$l=\lambda(xt_i+(1-x)t_j)$. Cubing the positive means gives
+\begin{align}
+ P_a(l,x)&=(l-1+x)(l+ax)(l+a(1-x)-x)-(l+\delta z)^3 \notag\\
+ &= (1-3z)l(\delta l-a+\delta^2z)
+      -az\big(a(1-x)-x\big)-\delta^3z^3 .\label{eq:poly}
+\end{align}
+The test is $P_a\ge0$. At either vertex it reduces to
+$l\ge a/\delta$. For $a=2,t=\one,\lambda=2$ all vertices tie,
+yet $P_2(2,1/3)=-224/729$. The continuity argument in
+Theorem \ref{t:boundary} gives actual interior steps with increasing
+entropy. In contrast, the derivative of the continuous entropy is
+strictly negative everywhere except at the equalizer.
+
+For a fixed shift, \eqref{eq:poly} has degree at most six in $x$.
+The same bound holds for affine $l(x)$. This permits an independent
+verification using positive polynomial coefficients on subdivided
+intervals, without isolating the roots of \eqref{eq:quartic}.
+\newpage
+\sect{The cost of using only vertices}
+\begin{thm}[Near the continuous center]\label{t:asym}
+For $t=\one$ let $\lambda_*(a)$ be the least admissible baseline
+giving strict interior descent for $B_a$. As $\delta=a-1\downarrow0$,
+\[
+ \lambda_*(a)=\frac{a}{\delta}+
+ \frac{\rho(1-\rho^2)}{1+3\rho^2}+O(\delta),
+ \qquad \rho=\sqrt{2/\sqrt3-1}.
+\]
+The worst edge fraction tends to $(1-\rho)/2$.
+\end{thm}
+\begin{proof}
+Write $l=a/\delta+c$. For bounded $c$, uniformly in $x$,
+\[
+ P_a(l,x)=(1-3z)c-z(1-2x)+O(\delta).
+\]
+This follows by substitution in \eqref{eq:poly}. In particular the
+$\delta^2 z$ term contributes only $O(\delta)$. Vertices require
+$c\ge0$. The leading slope $1-3z\ge1/4$ makes a fixed sufficiently
+large $c$ feasible for all small $\delta$. On that bounded interval
+the maximum of $z(1-2x)/(1-3z)$ therefore locates the threshold
+to within $O(\delta)$, by shifting $c$ on both sides by four times
+the uniform error bound. In the variable $v=1-2x$ the ratio is
+$v(1-v^2)/(1+3v^2)$. Its derivative has numerator
+$1-6v^2-3v^4$. The unique maximizer on $[-1,1]$ is $\rho$.
+Uniform convergence and uniqueness force every binding fraction to
+converge to the stated value.
+\end{proof}
+
+\begin{prop}[An exact vertex regime]\label{p:example}
+Take $a=2$ and $t=(s,s,1)$, $s\ge1$. There is a number $s_*$ such
+that the least successful baseline is exactly $2$ for $s\ge s_*$,
+and is greater than $2$ for $1\le s<s_*$. The enclosures are
+\[
+ 1.576494<s_*\le1.576495,\qquad
+ 2.367554<\lambda_*(2)\le2.367555.
+\]
+\end{prop}
+\begin{proof}
+Vertex three requires $\lambda\ge2$. At $\lambda=2$ every shift
+$l$ is nondecreasing in $s$. The bracket in Theorem \ref{t:base}
+decreases in $l$, and the quadratic gain is fixed. Thus feasibility
+is closed and upward in $s$. The next page gives the rational sign
+certificates for both intervals. Relative closedness in $\lambda$
+excludes an unattained infimum of $2$.
+\end{proof}
+
+For $s\ge2$ the original game fails the ESS test, since
+$A_{32}+A_{23}=2/s-1\le0$. The projected entropy still decreases
+at the sharp baseline. This separates original invasion resistance
+from the existence of a discrete entropy certificate.
+\newpage
+\sect{Certificates and verification scope}
+\lead{Rational enclosures}
+The lower endpoints in Proposition \ref{p:example} fail by direct
+substitution into \eqref{eq:poly}. The upper tests use degree-six
+Bernstein coefficients on each edge. For a polynomial $p$, solve
+\[
+ p(k/6)=\sum_{j=0}^6 b_j \binom{6}{j}(k/6)^j(1-k/6)^{6-j},
+ \qquad k=0,\ldots,6 .
+\]
+This is exact interpolation in a basis at seven distinct nodes.
+If all coefficients are nonnegative, the polynomial is nonnegative
+on the entire interval. Otherwise bisect using the first and last
+entries of successive rows of adjacent averages, reversing the
+last-entry list. This subdivision identity follows by
+expanding the basis at $x/2$ and $(1+x)/2$. Each accepted leaf
+certifies its whole subinterval. A negative endpoint rejects the test.
+\begin{center}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Parameter & Failing edge & Rational witness $x$ & Accepted upper leaves\\
+\midrule
+$\lambda$ at $s=1$ & $1\to2$ & $1525/4096$ & 33\\
+$s$ at $\lambda=2$ & $2\to3$ & $29/128$ & 12\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+The counts include all three edges. The supplied \code{verify.py}
+uses exact fractions and stops with an error on unresolved depth.
+The subdivision method need not terminate for every nonnegative
+polynomial with an interior multiple root. The finite algebraic
+alternative is \eqref{eq:quartic}. Additional checks cover all
+$3^6$ games with parameters in $\{1,2,3\}$, including 93 singular
+games, and 343 moment identities. Only Figure 1 uses floating point.
+
+\lead{Machine verification}
+The Lean development proves the invasion equivalence, tangent and
+uniqueness results, potential identities, projection derivative,
+diagonal inversion, determinant sign and projected entropy limits
+for complete interior solutions. It also proves the fourth-derivative
+argument, Theorem \ref{t:boundary} including convergence, the edge
+expansion, lower witnesses and upper polynomial certificates. The ODE
+existence argument, periodic orbit and full boundary limit-set arguments,
+the Jensen bound for symmetric updates, and the baseline and asymptotic
+deductions are mathematical proofs in this article.
+
+\begingroup\small
+\renewcommand{\refname}{\normalsize\sffamily\color{ink}References}
+\begin{thebibliography}{9}\raggedright\setlength{\itemsep}{1pt}
+\bibitem{HS} J. Hofbauer and K. Sigmund. Evolutionary game dynamics.
+\emph{Bull. Amer. Math. Soc.} 40 (2003), 479--519.
+\bibitem{P} R. Patel. Mixing surplus and gyroscopic stabilization.
+Avon Labs preprint (2026). \href{https://doi.org/10.5281/zenodo.25201110}{doi:10.5281/zenodo.25201110}.
+\bibitem{W} F. Weissing. Evolutionary stability and dynamic stability in a class of
+evolutionary normal form games. In R. Selten (ed.), \emph{Game Equilibrium
+Models I}, Springer, 1991, 29--97.
+\bibitem{Z} E. C. Zeeman. Population dynamics from game theory.
+\emph{Lecture Notes in Mathematics} 819, Springer, 1980, 471--497.
+\end{thebibliography}
+\endgroup
+\end{document}

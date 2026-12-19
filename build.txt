@@ -1,0 +1,27 @@
+✔ [2181/2194] Built Cyclic.ESS (1.7s)
+✔ [2182/2194] Built Cyclic.Dynamics (1.4s)
+✔ [2183/2194] Built Cyclic.RPS (1.6s)
+✔ [2184/2194] Built Cyclic.Chord (1.8s)
+✔ [2185/2194] Built Cyclic.Cone (1.1s)
+✔ [2186/2194] Built Cyclic.Boundary (1.1s)
+✔ [2187/2194] Built Cyclic.Examples (1.1s)
+✔ [2188/2194] Built Cyclic.Project (1.3s)
+✔ [2189/2194] Built Cyclic.Discrete (1.3s)
+✔ [2190/2194] Built Cyclic.Limits (2.6s)
+✔ [2191/2194] Built Cyclic.Certificates (3.3s)
+✔ [2192/2194] Built Cyclic.Iteration (1.2s)
+✔ [2193/2194] Built Cyclic (811ms)
+Build completed successfully (2194 jobs).
+PASS 75 public theorems, no placeholders or custom axioms
+729 games, determinant (-,0,+) = [318, 93, 318], unscaled ESS = 27
+5832 exact projective rate and update checks
+343 exact fourth derivative identities, including equality controls
+circulant baseline in (2367554/1000000, 2367555/1000000], upper certificate 33 leaves
+  lower failure edge 1, x=1525/4096, P=-58073200308534683831559/1152921504606846976000000000000
+distortion at baseline 2 in (1576494/1000000, 1576495/1000000], upper certificate 12 leaves
+  lower failure edge 2, x=29/128, P=-257119552980639/1073741824000000000000
+portraits.pdf sha256 b24c905df2a95a28846e11d5718fc77562e3ec9c17a30b1be9e804d2f1ad6abb
+PASS
+Title:           A boundary test for entropy descent in discrete replicator dynamics
+Pages:           11
+File size:       389254 bytes

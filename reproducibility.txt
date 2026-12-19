@@ -1,0 +1,8 @@
+main.pdf: OK
+portraits.pdf: OK
+verification.txt: OK
+Cyclic/Certificates.lean: OK
+Audit.lean: OK
+axioms.txt: OK
+Two successive check.sh runs matched on all six regenerated outputs.
+PDF text and metadata screening passed. The manuscript contains 11 pages.
